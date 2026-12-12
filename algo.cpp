@@ -6,10 +6,17 @@
 #define GET_Y(i, x) i / x
 #define GET_X(i, x) i % x
 
+#define LOG 1 // This value is set to 0 for a more faster execution avoiding thousands of system calls for printing!
+
 Queue hash_map[256];
 
 int first_fit(unsigned char *inp_img, unsigned char *tar_img, unsigned char **out_img, int x, int y) {
-	long int tot_size = (long int) x * y, oi, ox, oy, count = 0;
+	long int tot_size = (long int) x * y, oi, ox, oy;
+
+	#if LOG
+	int count = 0;
+	#endif
+
 	unsigned char (*o_img)[x][3] = (unsigned char (*)[x][3]) malloc(tot_size * 3);  // * 3 for R,G,B
 	unsigned char (*i_img)[x][3] = (unsigned char (*)[x][3]) inp_img;
 	unsigned char (*t_img)[x][3] = (unsigned char (*)[x][3]) tar_img;
@@ -47,8 +54,10 @@ int first_fit(unsigned char *inp_img, unsigned char *tar_img, unsigned char **ou
 				}
 			}
 
+			#if LOG
 			count++;
 			printf("Processing: %.2f%% completed.\n", ((float) count / tot_size) * 100);
+			#endif
 		}
 
 	*out_img = (unsigned char *) o_img;
